@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id          Int     @id @default(autoincrement())
+  judul       String
+  penulis     String
+  penerbit    String
+  tahunTerbit Int
+  kategori    String
+  deskripsi   String?
+  tersedia    Boolean @default(true)
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  nama      String?
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
